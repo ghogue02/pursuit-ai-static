@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pursuit AI Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pursuit: {
+                            primary: '#006A4B',
+                            secondary: '#FFD100',
+                            accent: '#FF6B35'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <h1 class="text-3xl font-bold text-pursuit-primary">
+                    Pursuit AI Workshop
+                </h1>
+                <button onclick="toggleCoach()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                    🤖 AI Coach
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-pursuit-primary to-blue-700 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-6">AI-Native Workshop</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                Transform problems into AI solutions through hands-on learning, peer collaboration, 
+                and guided coaching. Experience the power of using AI to build things!
+            </p>
+            <button onclick="startWorkshop()" class="bg-pursuit-secondary text-gray-900 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-yellow-400 transition-colors">
+                Start Your Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Workshop Phases -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Workshop Timeline</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Phase 1 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 1: Analyze & Research</h4>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">45 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Identify and define the problem you want to solve</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Problem identification</li>
+                        <li>• Problem statement creation</li>
+                        <li>• Group check-in</li>
+                    </ul>
+                    <button onclick="openPhase(1)" class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                        Start Phase 1
+                    </button>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-green-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 2: Develop Product Concept</h4>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">30 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Create a solution concept using AI</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Concept development</li>
+                        <li>• AI role definition</li>
+                        <li>• User experience design</li>
+                    </ul>
+                    <button onclick="openPhase(2)" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+                        Start Phase 2
+                    </button>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 3: Give & Get Feedback</h4>
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm">20 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your concept and receive feedback</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Peer feedback</li>
+                        <li>• Concept refinement</li>
+                        <li>• Collaboration</li>
+                    </ul>
+                    <button onclick="openPhase(3)" class="mt-4 w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        Start Phase 3
+                    </button>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-orange-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 4: Build</h4>
+                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">90 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Build your solution prototype</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Website creation</li>
+                        <li>• Demo development</li>
+                        <li>• Mockup design</li>
+                    </ul>
+                    <button onclick="openPhase(4)" class="mt-4 w-full bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700">
+                        Start Phase 4
+                    </button>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-pink-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 5: Present</h4>
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-sm">5 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Present your solution in 45 seconds</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• 45-second presentation</li>
+                        <li>• Solution showcase</li>
+                        <li>• Learning sharing</li>
+                    </ul>
+                    <button onclick="openPhase(5)" class="mt-4 w-full bg-pink-600 text-white py-2 rounded-lg hover:bg-pink-700">
+                        Start Phase 5
+                    </button>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 border-l-4 border-indigo-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-xl font-bold text-gray-900">Phase 6: Retro + Closing</h4>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">15 min</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Reflect on the workshop experience</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Reflection</li>
+                        <li>• Feedback collection</li>
+                        <li>• Next steps</li>
+                    </ul>
+                    <button onclick="openPhase(6)" class="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">
+                        Start Phase 6
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Meet Your Workshop Team</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        GH
+                    </div>
+                    <h4 class="font-bold text-lg">Greg Hogue</h4>
+                    <p class="text-gray-600">Head of Core Delivery Operations</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        SB
+                    </div>
+                    <h4 class="font-bold text-lg">Stefano Barros</h4>
+                    <p class="text-gray-600">Community & Ops Manager</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        AA
+                    </div>
+                    <h4 class="font-bold text-lg">Afiya Augustine</h4>
+                    <p class="text-gray-600">Senior Growth Operations Manager</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        EP
+                    </div>
+                    <h4 class="font-bold text-lg">Emma Pendon</h4>
+                    <p class="text-gray-600">Community Development Associate</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        DY
+                    </div>
+                    <h4 class="font-bold text-lg">Dave Yang</h4>
+                    <p class="text-gray-600">Co-founder & Chief Creative Officer</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-pursuit-primary rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                        LB
+                    </div>
+                    <h4 class="font-bold text-lg">Laziah Bernstine</h4>
+                    <p class="text-gray-600">Operations and Program Lead</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Goals -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Workshop Goals</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-3xl mb-4">🧠</div>
+                    <h4 class="text-lg font-bold mb-2">Use AI to self-drive learning</h4>
+                    <p class="text-gray-600">Learn how to leverage AI tools to accelerate your learning journey and become an autonomous learner.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-3xl mb-4">👥</div>
+                    <h4 class="text-lg font-bold mb-2">Many-to-many learning experience</h4>
+                    <p class="text-gray-600">Engage in collaborative learning where everyone teaches and learns from each other.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-3xl mb-4">💡</div>
+                    <h4 class="text-lg font-bold mb-2">Framework thinking</h4>
+                    <p class="text-gray-600">Develop systematic approaches to problem-solving and analytical thinking.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-3xl mb-4">🚀</div>
+                    <h4 class="text-lg font-bold mb-2">Develop thoughtful product concepts</h4>
+                    <p class="text-gray-600">Create innovative product ideas through structured ideation and validation processes.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h4 class="text-lg font-bold mb-2">Build with AI</h4>
+                    <p class="text-gray-600">Get hands-on experience building real applications using AI technologies and tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Coach Modal -->
+    <div id="coachModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+            <div class="p-6 border-b flex items-center justify-between">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    🤖 AI Coach
+                </h3>
+                <button onclick="toggleCoach()" class="text-gray-400 hover:text-gray-600">
+                    ✕
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-blue-900 mb-2">💡 Coaching Tips</h4>
+                    <ul class="text-sm text-blue-800 space-y-1">
+                        <li>• Start with problems you personally experience</li>
+                        <li>• Be specific about who is affected and how</li>
+                        <li>• Think about what data your AI would need</li>
+                        <li>• Focus on one clear, achievable solution</li>
+                    </ul>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Ask the AI Coach:</label>
+                    <textarea 
+                        id="coachInput" 
+                        placeholder="Ask me anything about the workshop phases..."
+                        rows="3" 
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    ></textarea>
+                    <button onclick="askCoach()" class="mt-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        Ask Coach
+                    </button>
+                </div>
+                <div id="coachResponse" class="hidden bg-purple-50 border border-purple-200 rounded-lg p-4">
+                    <div class="flex items-start gap-2">
+                        <span class="text-purple-600">🤖</span>
+                        <div id="responseText" class="text-sm text-purple-800"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2024 Pursuit - AI-Native Workshop</p>
+            <p class="text-sm text-gray-400 mt-2">🤖 Generated with Claude Code</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCoach() {
+            const modal = document.getElementById('coachModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function askCoach() {
+            const input = document.getElementById('coachInput');
+            const responseDiv = document.getElementById('coachResponse');
+            const responseText = document.getElementById('responseText');
+            
+            if (!input.value.trim()) return;
+            
+            const encouragingResponses = [
+                "That's a fantastic question! You're thinking like a real innovator. Remember, the best solutions come from problems you personally understand.",
+                "Excellent thinking! Focus on being specific about who would benefit and how. What would make their day genuinely better?",
+                "Great question! Think about what data your AI solution would need to work effectively. Start simple and build from there.",
+                "I love your curiosity! Consider the user's journey - how would they interact with your solution in their daily life?",
+                "Perfect question for this workshop! Remember to think about real people with real problems. What frustrates you in your daily life?",
+                "You're on the right track! The best AI solutions solve problems that affect you personally. What challenges do you face regularly?",
+                "Brilliant thinking! Remember to focus on one specific aspect rather than trying to solve everything at once.",
+                "That shows great insight! Think about how your solution would make someone's day measurably better."
+            ];
+            
+            const phaseSpecificTips = [
+                "For Phase 1: Focus on problems that affect you personally - it makes the work more meaningful and authentic.",
+                "For Phase 2: Think about what specific AI capability would be most helpful. Don't try to use every AI tool available!",
+                "For Phase 3: Listen with curiosity, not defensiveness. The best feedback often feels uncomfortable at first.",
+                "For Phase 4: Start simple and build up. A clear mockup beats complex code that doesn't work.",
+                "For Phase 5: Begin with your personal connection to the problem. People connect with authentic stories.",
+                "For Phase 6: Be honest about what was challenging. That's where the real learning happened!"
+            ];
+            
+            const randomResponse = encouragingResponses[Math.floor(Math.random() * encouragingResponses.length)];
+            const randomTip = phaseSpecificTips[Math.floor(Math.random() * phaseSpecificTips.length)];
+            
+            responseText.innerHTML = `${randomResponse}<br><br><strong>💡 Bonus tip:</strong> ${randomTip}`;
+            responseDiv.classList.remove('hidden');
+            input.value = '';
+        }
+
+        function openPhase(phaseId) {
+            const phaseMessages = {
+                1: "🔍 Phase 1: Time to identify a problem that matters to you! Think about daily frustrations or challenges you personally experience. The best solutions come from problems you understand deeply.",
+                2: "💡 Phase 2: Now let's turn your problem into an AI-powered solution! Focus on one specific AI capability - what would make the biggest difference?",
+                3: "🤝 Phase 3: Feedback time! Share your concept and listen with curiosity. Great feedback often feels uncomfortable but leads to breakthrough insights.",
+                4: "⚡ Phase 4: Building time! Remember, the goal isn't perfect code - it's communicating your idea clearly. Start simple and focus on the user experience.",
+                5: "🎤 Phase 5: Presentation time! You have 45 seconds to share your journey. Start with your personal connection to the problem.",
+                6: "🎯 Phase 6: Reflection time! This is where the real learning happens. Be honest about challenges - that shows growth mindset."
+            };
+            
+            alert(phaseMessages[phaseId] + "\n\nIn a full implementation, this would open interactive forms, timers, and guided activities for this phase.");
+        }
+
+        function startWorkshop() {
+            openPhase(1);
+        }
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Pursuit AI Workshop loaded successfully!');
+            console.log('🤖 This demonstrates the power of using AI to build things!');
+            
+            // Add some visual feedback
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
